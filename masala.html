@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mashq 1–3: Raqamlar va Ismlar</title>
+    <style>
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+        background: #f7f8fb;
+        color: #111;
+        padding: 32px;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+        color: #6b46c1;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .box {
+        flex: 1 1 240px;
+        padding: 16px;
+        border-radius: 10px;
+        background: #fbfdff;
+        border: 1px solid rgba(16, 24, 40, 0.03);
+      }
+      .box h2 {
+        font-size: 14px;
+        margin: 0 0 10px;
+      }
+      ul.number-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      ul.number-list li {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .even {
+        background: linear-gradient(90deg, #e6f6ff, #f0f9ff);
+        color: #055160;
+      }
+      .odd {
+        background: linear-gradient(90deg, #fff6f0, #fff8f3);
+        color: #7b2e00;
+      }
+      .names {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .names p {
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: #f3f6fb;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="row">
+        <section class="box" id="numbers-box">
+          <h2>Mashq 1 & 2 — Raqamli ro‘yxat (1–10) va even/odd klasslari</h2>
+          <div id="numbers-container"></div>
+        </section>
+        <section class="box" id="names-box">
+          <h2>
+            Mashq 3 — Ismlar ro‘yxatini teskari tartibda prepend bilan chiqarish
+          </h2>
+          <div id="names-container" class="names"></div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const numbersContainer = document.getElementById("numbers-container");
+        const ul = document.createElement("ul");
+        ul.className = "number-list";
+        for (let i = 1; i <= 10; i++) {
+          const li = document.createElement("li");
+          li.textContent = i;
+          if (i % 2 === 0) {
+            li.classList.add("even");
+          } else {
+            li.classList.add("odd");
+          }
+          ul.append(li);
+        }
+        numbersContainer.append(ul);
+        const names = ["Ali", "Vali", "Gulbahor", "Samandar", "Nilufar"];
+        const namesContainer = document.getElementById("names-container");
+        for (let i = 0; i < names.length; i++) {
+          const p = document.createElement("p");
+          p.textContent = names[i];
+          namesContainer.prepend(p);
+        }
+      });
+    </script>
+  </body>
+</html>
